@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss Design | E-Commerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS RESET & BASE STYLES ===== */
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-light: #f5f5f5;
+            --gray-medium: #e0e0e0;
+            --gray-dark: #333333;
+            --accent: #e53935; /* Swiss red accent color */
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 40px;
+            --spacing-xxl: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Helvetica', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* ===== NAVIGATION BAR ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-medium);
+            height: 64px;
+            z-index: 1000;
+            transition: height 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Logo */
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--black);
+        }
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            position: relative;
+            padding: var(--spacing-xs) 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Right side icons */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .icon-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            transition: transform 0.2s ease;
+        }
+
+        .icon-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: var(--accent);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0 var(--black);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--black);
+            transition: all 0.3s ease;
+            border-radius: 0 !important;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+            padding: var(--spacing-xxl) var(--spacing-xl);
+            transition: right 0.3s ease-in-out;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .close-menu:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .mobile-nav-link {
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--gray-medium);
+            position: relative;
+        }
+
+        .mobile-nav-link.active {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .mobile-icons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            margin-top: auto;
+        }
+
+        .mobile-icon-link {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) 0;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        /* Search Bar */
+        .search-bar {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--gray-medium);
+            display: none;
+            transform: translateY(-10px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .search-bar.active {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-sm);
+            border: 2px solid var(--black);
+            font-size: 1rem;
+            background-color: var(--white);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 3px 3px 0 var(--accent);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            padding-bottom: var(--spacing-xl);
+            background-color: var(--white);
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            order: 1;
+        }
+
+        .hero-visual {
+            order: 2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual::before {
+            content: "SWISS";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 15vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 0;
+            letter-spacing: 10px;
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+
+        .eyebrow {
+            display: block;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-md);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtext {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--gray-dark);
+            margin-bottom: var(--spacing-xl);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        /* Button Styling - Applied to all buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            background-color: var(--black);
+            color: var(--white);
+            box-shadow: 4px 4px 0 var(--black);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 !important;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--black);
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--black);
+            border: 2px solid var(--black);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 6px 6px 0 var(--black);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 4px 4px 0 var(--black);
+        }
+
+        .btn-accent:hover {
+            box-shadow: 6px 6px 0 var(--black);
+        }
+
+        .scroll-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: var(--spacing-xl);
+        }
+
+        .scroll-indicator::after {
+            content: "";
+            width: 1px;
+            height: 40px;
+            background-color: var(--black);
+            animation: scrollAnimation 2s infinite;
+        }
+
+        @keyframes scrollAnimation {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(10px); opacity: 0.5; }
+        }
+
+        /* ===== PRODUCTS SHOWCASE SECTION ===== */
+        .products {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--white);
+        }
+
+        .section-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .section-description {
+            color: var(--gray-dark);
+            max-width: 600px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border: 2px solid var(--black);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            background-color: var(--gray-light);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .quick-view {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background-color: var(--white);
+            color: var(--black);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            border: 2px solid var(--black);
+        }
+
+        .product-card:hover .quick-view {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: var(--spacing-sm);
+            left: var(--spacing-sm);
+            background-color: var(--accent);
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 4px 8px;
+            text-transform: uppercase;
+            box-shadow: 2px 2px 0 var(--black);
+        }
+
+        .product-content {
+            padding: var(--spacing-md);
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price {
+            color: var(--accent);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .btn-add-to-cart {
+            width: 100%;
+            background-color: var(--black);
+            color: var(--white);
+            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: var(--accent);
+            box-shadow: 5px 5px 0 var(--black);
+        }
+
+        .btn-add-to-cart i {
+            margin-right: var(--spacing-xs);
+        }
+
+        /* ===== CONTACT FORM SECTION ===== */
+        .contact {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--gray-light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .contact-form-container {
+            background-color: var(--white);
+            padding: var(--spacing-xl);
+            border: 2px solid var(--black);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        .form-label.required::after {
+            content: " *";
+            color: var(--accent);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--black);
+            background-color: var(--white);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            border-radius: 0 !important;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 3px 3px 0 var(--accent);
+        }
+
+        .form-textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            background-color: var(--white);
+            padding: var(--spacing-xl);
+            border: 2px solid var(--black);
+        }
+
+        .contact-info-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .contact-info-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .contact-info-text {
+            flex: 1;
+        }
+
+        .contact-info-text strong {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--black);
+            transition: all 0.2s ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 var(--black);
+        }
+
+        .map-placeholder {
+            height: 200px;
+            background-color: var(--gray-medium);
+            border: 2px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: var(--spacing-xl);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .footer-main {
+            padding: var(--spacing-xxl) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .footer-column {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-sm);
+            color: var(--white);
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            max-width: 200px;
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: var(--spacing-md);
+            color: var(--white);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            padding: 4px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent);
+        }
+
+        .footer-link:hover::after {
+            width: 30px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .newsletter-input {
+            padding: 12px 16px;
+            border: 2px solid var(--white);
+            background-color: transparent;
+            color: var(--white);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--accent);
+            box-shadow: 3px 3px 0 var(--accent);
+        }
+
+        .footer-middle {
+            padding: var(--spacing-xl) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-social-payment {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--white);
+            color: var(--white);
+            transition: all 0.2s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 var(--white);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .payment-method {
+            font-weight: 600;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-legal {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .legal-link {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .legal-link:hover {
+            color: var(--accent);
+        }
+
+        /* Add to your existing CSS */
+.cart-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-content {
+    background: var(--white);
+    border: 2px solid var(--black);
+    padding: var(--spacing-xl);
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 8px 8px 0 var(--black);
+    animation: slideUp 0.3s ease;
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--black);
+}
+
+.popup-header i {
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+.popup-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.popup-body {
+    text-align: center;
+    margin: var(--spacing-lg) 0;
+}
+
+.popup-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 2px solid var(--black);
+    margin-bottom: var(--spacing-md);
+}
+
+.popup-footer {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+.popup-footer .btn {
+    flex: 1;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (min-width: 640px) {
+            .header {
+                height: 80px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-social-payment {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-toggle {
+                display: none;
+            }
+            
+            .desktop-nav {
+                display: block;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+            }
+            
+            .hero-content {
+                text-align: left;
+                order: 1;
+            }
+            
+            .hero-visual {
+                order: 2;
+            }
+            
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-subtext {
+                margin-left: 0;
+                margin-right: 0;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .hero-title {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVIGATION BAR ===== -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="#" class="logo">SWISS</a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="cart.html" class="nav-link active">Cart</a></li>
+
+                </ul>
+            </nav>
+            
+            <!-- Right side icons -->
+            <div class="nav-icons">
+                <!-- Search icon and hidden checkbox for toggle -->
+                <input type="checkbox" id="search-toggle" class="sr-only">
+                <label for="search-toggle" class="icon-link search-toggle" aria-label="Toggle search">
+                    <i class="fas fa-search"></i>
+                </label>
+                
+                <!-- Cart icon with badge -->
+                <a href="/cart.html" class="icon-link cart-icon" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">3</span>
+                </a>
+                
+                <!-- User account icon -->
+                <a href="#" class="icon-link user-icon" aria-label="User account">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <!-- Mobile menu toggle -->
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-bar" id="search-bar">
+                <input type="text" class="search-input" placeholder="Search for products..." aria-label="Search input">
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-menu-header">
+                <button class="close-menu" id="close-menu" aria-label="Close mobile menu">×</button>
+            </div>
+            
+            <nav class="mobile-nav" aria-label="Mobile navigation">
+                <ul class="mobile-nav-links">
+                    <li><a href="#home" class="mobile-nav-link active">Home</a></li>
+                    <li><a href="#products" class="mobile-nav-link">Products</a></li>
+                    <li><a href="#about" class="mobile-nav-link">About</a></li>
+                    <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="mobile-icons">
+                <a href="#" class="mobile-icon-link">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="mobile-icon-link">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Cart (3 items)</span>
+                </a>
+                <a href="#" class="mobile-icon-link">
+                    <i class="fas fa-user"></i>
+                    <span>Account</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="eyebrow">New Collection 2025</span>
+                <h1 class="hero-title">Premium Swiss Design Furniture</h1>
+                <p class="hero-subtext">
+                    Experience the perfect blend of minimalism and functionality. 
+                    Our furniture collection embodies Swiss precision with clean lines, 
+                    premium materials, and timeless aesthetics.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="#catalog" class="btn btn-secondary">View Catalog</a>
+                </div>
+                
+                <div class="scroll-indicator">
+                    <span>Scroll</span>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Minimalist Swiss design furniture" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCTS SHOWCASE SECTION ===== -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-description">
+                    Discover our curated collection of Swiss-designed furniture pieces that combine 
+                    form and function with unparalleled craftsmanship.
+                </p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <article class="product-card">
+                    <div class="product-image-container">
+                        <span class="product-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Minimalist sofa with wooden legs" class="product-image">
+                        <button class="quick-view" aria-label="Quick view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Modular Sofa</h3>
+                        <div class="product-price">$1,299</div>
+                        <button class="btn btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+                
+                <!-- Product 2 -->
+                <article class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80" 
+                             alt="Minimalist dining table" class="product-image">
+                        <button class="quick-view" aria-label="Quick view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Dining Table</h3>
+                        <div class="product-price">$899</div>
+                        <button class="btn btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+                
+                <!-- Product 3 -->
+                <article class="product-card">
+                    <div class="product-image-container">
+                        <span class="product-badge">Sale</span>
+                        <img src="https://images.unsplash.com/photo-1554295405-abb8fd54f153?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Minimalist office chair" class="product-image">
+                        <button class="quick-view" aria-label="Quick view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Office Chair</h3>
+                        <div class="product-price">$499 <span style="text-decoration: line-through; color: var(--gray-dark); font-size: 1rem;">$649</span></div>
+                        <button class="btn btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+                
+                <!-- Product 4 -->
+                <article class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Minimalist bookshelf" class="product-image">
+                        <button class="quick-view" aria-label="Quick view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Bookshelf</h3>
+                        <div class="product-price">$749</div>
+                        <button class="btn btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+                
+                <!-- Product 5 -->
+                <article class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Minimalist bed frame" class="product-image">
+                        <button class="quick-view" aria-label="Quick view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Bed Frame</h3>
+                        <div class="product-price">$1,599</div>
+                        <button class="btn btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+                
+                <!-- Product 6 -->
+                <article class="product-card">
+                    <div class="product-image-container">
+                        <span class="product-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Minimalist side table" class="product-image">
+                        <button class="quick-view" aria-label="Quick view">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Side Table</h3>
+                        <div class="product-price">$299</div>
+                        <button class="btn btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT FORM SECTION ===== -->
+    <section class="contact" id="contact">
+        <div class="container contact-container">
+            <!-- Contact Form -->
+            <div class="contact-form-container">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-description" style="margin-bottom: var(--spacing-xl);">
+                    Have questions about our products? Get in touch with our Swiss design specialists.
+                </p>
+                
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="name" class="form-label required">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label required">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-input" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" pattern="[0-9\s\-\+\(\)]+">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject" class="form-label required">Subject</label>
+                        <input type="text" id="subject" name="subject" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="form-label required">Message</label>
+                        <textarea id="message" name="message" class="form-textarea" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h2 class="contact-info-title">Get in Touch</h2>
+                
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <strong>Office Address</strong>
+                        <p>Swiss Design Center<br>123 Minimalist Street<br>Zurich, Switzerland 8001</p>
+                    </div>
+                </div>
+                
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <strong>Email Address</strong>
+                        <p>info@swissdesign.com<br>support@swissdesign.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <strong>Phone Number</strong>
+                        <p>+41 44 123 45 67<br>Mon-Fri: 9:00-18:00 CET</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Pinterest">
+                        <i class="fab fa-pinterest-p"></i>
+                    </a>
+                </div>
+                
+                <div class="map-placeholder">
+                    <span>Map Location</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <div class="footer-grid">
+                    <!-- Column 1: Brand -->
+                    <div class="footer-column">
+                        <div class="footer-logo">SWISS</div>
+                        <p class="footer-tagline">Minimalist Design. Maximum Function.</p>
+                    </div>
+                    
+                    <!-- Column 2: Quick Links -->
+                    <div class="footer-column">
+                        <h3 class="footer-title">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#home" class="footer-link">Home</a></li>
+                            <li><a href="#products" class="footer-link">Products</a></li>
+                            <li><a href="#about" class="footer-link">About</a></li>
+                            <li><a href="#contact" class="footer-link">Contact</a></li>
+                            <li><a href="#blog" class="footer-link">Blog</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 3: Customer Service -->
+                    <div class="footer-column">
+                        <h3 class="footer-title">Customer Service</h3>
+                        <ul class="footer-links">
+                            <li><a href="#shipping" class="footer-link">Shipping Policy</a></li>
+                            <li><a href="#returns" class="footer-link">Returns & Exchanges</a></li>
+                            <li><a href="#faq" class="footer-link">FAQ</a></li>
+                            <li><a href="#support" class="footer-link">Customer Support</a></li>
+                            <li><a href="#warranty" class="footer-link">Warranty</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 4: Newsletter -->
+                    <div class="footer-column">
+                        <h3 class="footer-title">Newsletter</h3>
+                        <p class="footer-tagline">Subscribe for updates on new collections and exclusive offers.</p>
+                        <form class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Your email address" aria-label="Email for newsletter" required>
+                            <button type="submit" class="btn btn-accent">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social & Payment -->
+            <div class="footer-middle">
+                <div class="footer-social-payment">
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <span class="payment-method">Visa</span>
+                        <span class="payment-method">Mastercard</span>
+                        <span class="payment-method">PayPal</span>
+                        <span class="payment-method">Apple Pay</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright Bar -->
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 Swiss Design. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#privacy" class="legal-link">Privacy Policy</a>
+                    <a href="#terms" class="legal-link">Terms of Service</a>
+                    <a href="#cookies" class="legal-link">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const searchToggle = document.getElementById('search-toggle');
+        const searchBar = document.getElementById('search-bar');
+        
+        // Toggle mobile menu
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        });
+        
+        // Close mobile menu
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Toggle search bar
+        if (searchToggle) {
+            searchToggle.addEventListener('change', () => {
+                if (searchToggle.checked) {
+                    searchBar.classList.add('active');
+                    // Focus on search input when search bar is shown
+                    setTimeout(() => {
+                        const searchInput = searchBar.querySelector('.search-input');
+                        if (searchInput) searchInput.focus();
+                    }, 100);
+                } else {
+                    searchBar.classList.remove('active');
+                }
+            });
+            
+            // Close search bar when clicking outside
+            document.addEventListener('click', (e) => {
+                if (searchToggle.checked && 
+                    !e.target.closest('.search-bar') && 
+                    !e.target.closest('.search-toggle')) {
+                    searchToggle.checked = false;
+                    searchBar.classList.remove('active');
+                }
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // Skip if it's just "#"
+                if (href === '#') return;
+                
+                e.preventDefault();
+                
+                const targetId = href.substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    // Calculate header height for offset
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                const requiredFields = this.querySelectorAll('[required]');
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.style.borderColor = 'var(--accent)';
+                    } else {
+                        field.style.borderColor = '';
+                    }
+                });
+                
+                if (isValid) {
+                    // In a real application, you would send the form data to a server
+                    alert('Thank you for your message! We will get back to you soon.');
+                    this.reset();
+                } else {
+                    alert('Please fill in all required fields.');
+                }
+            });
+        }
+        
+        // Update active nav link based on scroll position
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+            
+            let currentSectionId = '';
+            const scrollPosition = window.scrollY + 100; // Offset for header
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Call updateActiveNavLink on scroll
+        window.addEventListener('scroll', updateActiveNavLink);
+        
+        // Initial call to set active link
+        updateActiveNavLink();
+    </script>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize cart if not exists
+    if (!localStorage.getItem('swissCart')) {
+        localStorage.setItem('swissCart', JSON.stringify([]));
+    }
+    
+    // Update cart badge on page load
+    updateCartBadge();
+    
+    // Add to Cart buttons event listeners
+    document.querySelectorAll('.btn-add-to-cart').forEach((button, index) => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const productCard = this.closest('.product-card');
+            
+            // Get product details from DOM
+            const productId = productCard.dataset.productId || (index + 1).toString();
+            const productName = productCard.querySelector('.product-name').textContent;
+            const productPrice = parseFloat(productCard.querySelector('.product-price').textContent.replace('$', '').replace(/[^\d.]/g, '').trim());
+            const productImage = productCard.querySelector('.product-image').src;
+            
+            // Add to cart
+            addToCart({
+                id: productId,
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1
+            });
+        });
+    });
+    
+    // Cart functions
+    function addToCart(product) {
+        let cart = JSON.parse(localStorage.getItem('swissCart')) || [];
+        
+        // Check if product already exists
+        const existingIndex = cart.findIndex(item => item.id === product.id);
+        
+        if (existingIndex > -1) {
+            cart[existingIndex].quantity += 1;
+        } else {
+            cart.push(product);
+        }
+        
+        // Save to localStorage
+        localStorage.setItem('swissCart', JSON.stringify(cart));
+        
+        // Update cart badge
+        updateCartBadge();
+        
+        // Show popup notification
+        showAddToCartPopup(product);
+    }
+    
+    function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem('swissCart')) || [];
+        const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+        
+        // Update cart badges
+        document.querySelectorAll('.cart-badge').forEach(badge => {
+            badge.textContent = totalItems;
+            badge.style.display = totalItems > 0 ? 'flex' : 'none';
+        });
+    }
+    
+    function showAddToCartPopup(product) {
+        // Create popup
+        const popup = document.createElement('div');
+        popup.className = 'cart-popup';
+        popup.innerHTML = `
+            <div class="popup-content">
+                <div class="popup-header">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Item Added to Cart</h3>
+                    <button class="popup-close">×</button>
+                </div>
+                <div class="popup-body">
+                    <img src="${product.image}" alt="${product.name}" class="popup-img">
+                    <h4>${product.name}</h4>
+                    <p>$${product.price.toFixed(2)}</p>
+                </div>
+                <div class="popup-footer">
+                    <a href="cart.html" class="btn btn-primary">View Cart</a>
+                    <button class="btn btn-secondary continue-shopping">Continue Shopping</button>
+                </div>
+            </div>
+        `;
+        
+        // Add to page
+        document.body.appendChild(popup);
+        
+        // Add popup styles
+        if (!document.querySelector('#popup-styles')) {
+            const style = document.createElement('style');
+            style.id = 'popup-styles';
+            style.textContent = `
+                .cart-popup {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                    padding: 20px;
+                }
+                .popup-content {
+                    background: white;
+                    border: 2px solid black;
+                    padding: 30px;
+                    max-width: 400px;
+                    width: 100%;
+                    box-shadow: 8px 8px 0 black;
+                }
+                .popup-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 20px;
+                    padding-bottom: 10px;
+                    border-bottom: 2px solid black;
+                }
+                .popup-header i {
+                    color: var(--accent);
+                    font-size: 24px;
+                }
+                .popup-close {
+                    background: none;
+                    border: none;
+                    font-size: 24px;
+                    cursor: pointer;
+                }
+                .popup-body {
+                    text-align: center;
+                    margin: 20px 0;
+                }
+                .popup-img {
+                    width: 100px;
+                    height: 100px;
+                    object-fit: cover;
+                    border: 2px solid black;
+                    margin: 0 auto 15px;
+                }
+                .popup-footer {
+                    display: flex;
+                    gap: 10px;
+                    margin-top: 20px;
+                }
+                .popup-footer .btn {
+                    flex: 1;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Close popup events
+        popup.querySelector('.popup-close').addEventListener('click', () => popup.remove());
+        popup.querySelector('.continue-shopping').addEventListener('click', () => popup.remove());
+        popup.addEventListener('click', (e) => {
+            if (e.target === popup) popup.remove();
+        });
+        
+        // Auto-close after 3 seconds
+        setTimeout(() => {
+            if (popup.parentNode) popup.remove();
+        }, 3000);
+    }
+    
+    // Add data-product-id to each product card if not exists
+    document.querySelectorAll('.product-card').forEach((card, index) => {
+        if (!card.dataset.productId) {
+            card.dataset.productId = (index + 1).toString();
+        }
+    });
+});
+</script>
+</body>
+</html>
